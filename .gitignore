@@ -1,3 +1,8 @@
-*/.env
+# env files at any depth (e.g. agents/sales-analyst/sales_analyst/.env)
+.env
+
+# database dump: kept outside git (GCS / release asset), only the folder is tracked
+db/seed/*
+!db/seed/.gitkeep
 
 plan-adk-agent-platform.md
