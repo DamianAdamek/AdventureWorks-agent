@@ -1,0 +1,74 @@
+kind: source
+name: aw-analytics
+type: postgres
+host: ${DB_HOST}
+port: ${DB_PORT:5432}
+database: adventureworks
+user: toolbox_reader
+password: ${TOOLBOX_READER_PASSWORD}
+---
+kind: tool
+name: get_sales_by_territory
+type: postgres-sql
+source: aw-analytics
+description: |
+  Net sales and order counts per sales territory for one calendar year, split into
+  online and reseller channels. Amounts are in USD after discounts, without tax and freight.
+  Data covers 2022-05-30 to 2025-06-29, so 2022 and 2025 are partial years.
+  Use for questions about regions, countries or territories. For year-over-year
+  comparisons, call once per year.
+parameters:
+  - name: year
+    type: integer
+    description: Calendar year of the order date, 2022 to 2025.
+statement: |
+  SELECT territory_group, territory_name, sales_channel,
+         sum(order_count)  AS orders,
+         sum(sales_amount) AS sales_usd
+  FROM analytics.v_sales_by_territory
+  WHERE order_year = $1
+  GROUP BY territory_group, territory_name, sales_channel
+  ORDER BY sales_usd DESC;
+---
+kind: tool
+name: get_top_products
+type: postgres-sql
+source: aw-analytics
+description: |
+  Best-selling products in one product category, ranked by net sales.
+  Returns per product: subcategory, units sold, number of orders and net sales
+  in USD after discounts. Leave year empty to rank over all years.
+  Data covers 2022-05-30 to 2025-06-29, so 2022 and 2025 are partial years.
+  Use for questions like "top 5 bikes in 2024" or "best-selling clothing".
+parameters:
+  - name: category
+    type: string
+    description: Product category.
+    allowedValues: [Bikes, Components, Clothing, Accessories]
+  - name: year
+    type: integer
+    description: Calendar year of the order date, 2022 to 2025. Empty means all years.
+    required: false
+  - name: limit
+    type: integer
+    description: Number of products to return, 1 to 50.
+    default: 10
+    minValue: 1
+    maxValue: 50
+statement: |
+  SELECT product_name, subcategory,
+         sum(units_sold)   AS units_sold,
+         sum(order_count)  AS orders,
+         sum(sales_amount) AS sales_usd
+  FROM analytics.v_product_sales
+  WHERE category = $1
+    AND ($2::int IS NULL OR order_year = $2)
+  GROUP BY product_id, product_name, subcategory
+  ORDER BY sales_usd DESC
+  LIMIT $3;
+---
+kind: group
+name: sales
+tools:
+  - get_sales_by_territory
+  - get_top_products
