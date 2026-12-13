@@ -1,0 +1,14 @@
+# Database source on GCP: Cloud SQL through the Cloud SQL Go connector (IAM-authorised,
+# encrypted, no authorised networks needed). Values come from the Toolbox service's
+# environment, set by Terraform (platform/terraform/envs/*/services).
+# Loaded together with ../tools.yaml.
+kind: source
+name: aw-analytics
+type: cloud-sql-postgres
+project: ${CLOUD_SQL_PROJECT}
+region: ${CLOUD_SQL_REGION}
+instance: ${CLOUD_SQL_INSTANCE}
+database: adventureworks
+user: toolbox_reader
+password: ${TOOLBOX_READER_PASSWORD}
+ipType: public

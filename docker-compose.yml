@@ -33,7 +33,8 @@ services:
   
   toolbox:
     image: us-central1-docker.pkg.dev/database-toolbox/toolbox/toolbox:1.20.0
-    command: ["--config", "/config/tools.yaml", "--address", "0.0.0.0", "--ui"]
+    # Shared tools + the local database source (Cloud SQL uses toolbox/sources/cloudsql.yaml instead).
+    command: ["--configs", "/config/sources/local.yaml,/config/tools.yaml", "--address", "0.0.0.0", "--ui"]
     environment:
       DB_HOST: postgres
       TOOLBOX_READER_PASSWORD: ${TOOLBOX_READER_PASSWORD:-}

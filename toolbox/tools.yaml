@@ -1,12 +1,5 @@
-kind: source
-name: aw-analytics
-type: postgres
-host: ${DB_HOST}
-port: ${DB_PORT:5432}
-database: adventureworks
-user: toolbox_reader
-password: ${TOOLBOX_READER_PASSWORD}
----
+# Tools and toolsets, shared by every environment.
+# The source they use ("aw-analytics") is defined per environment in sources/.
 kind: tool
 name: get_sales_by_territory
 type: postgres-sql

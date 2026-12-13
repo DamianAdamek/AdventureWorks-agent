@@ -27,13 +27,13 @@ terraform apply
 
 Commit `.terraform.lock.hcl` if it changed. To change the stack later, edit the files and run `terraform apply` again.
 
-Other stacks keep their state in the bucket, each under its own prefix, e.g. `envs/staging`:
+Other stacks keep their state in the bucket, each under its own prefix, e.g. `envs/staging/foundation`:
 
 ```hcl
 terraform {
   backend "gcs" {
     bucket = "aw-agent-staging-tfstate"
-    prefix = "staging"
+    prefix = "staging/foundation"
   }
 }
 ```

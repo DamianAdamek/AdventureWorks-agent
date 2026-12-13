@@ -1,0 +1,10 @@
+# Database source for local development (docker-compose.yml): Postgres in Docker.
+# Loaded together with ../tools.yaml (toolbox --configs).
+kind: source
+name: aw-analytics
+type: postgres
+host: ${DB_HOST}
+port: ${DB_PORT:5432}
+database: adventureworks
+user: toolbox_reader
+password: ${TOOLBOX_READER_PASSWORD}
