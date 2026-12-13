@@ -1,0 +1,7 @@
+[project]
+name = "sales-analyst"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = [
+    "google-adk[toolbox]>=2.16.1",
+]

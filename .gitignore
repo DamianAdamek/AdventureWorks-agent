@@ -6,3 +6,5 @@ db/seed/*
 !db/seed/.gitkeep
 
 plan-adk-agent-platform.md
+
+.DS_Store
