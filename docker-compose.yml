@@ -12,6 +12,8 @@ services:
       POSTGRES_USER: ${POSTGRES_USER:-postgres}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
       POSTGRES_DB: ${POSTGRES_DB:-adventureworks}
+      # Password of the read-only role used by MCP Toolbox, set by db/init/03_roles.sql
+      TOOLBOX_READER_PASSWORD: ${TOOLBOX_READER_PASSWORD:-}
     ports:
       - "${POSTGRES_PORT:-5432}:5432"
     volumes:
