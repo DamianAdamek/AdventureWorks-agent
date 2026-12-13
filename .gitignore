@@ -8,3 +8,16 @@ db/seed/*
 plan-adk-agent-platform.md
 
 .DS_Store
+
+# Terraform: providers, local state and plans (the state lives in GCS; .terraform.lock.hcl is committed)
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+terraform.tfvars
